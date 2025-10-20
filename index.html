@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Tabs Example - Task1</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- optional alternative responsive file (non-flex): include for demo if asked -->
+  <!-- <link rel="stylesheet" href="style-float.css"> -->
+</head>
+<body>
+
+  <!-- header / nav (tabs) -->
+  <header id="site-header">
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- sections for tabs -->
+  <main>
+    <section id="home" tabindex="-1">
+      <h1>Welcome to tech.at.Core</h1>
+      <p>Enabling human-centric technology</p>
+
+      <!-- shapes requirement: circle, triangle, star -->
+      <div id="shapes" aria-hidden="true">
+        <div id="circle" title="circle shape"></div>
+        <div id="triangle" title="triangle shape"></div>
+        <div id="star" title="star shape"></div>
+      </div>
+
+      <!-- example of floated images -->
+      <figure id="float-example" aria-hidden="true">
+        <div id="float-box"></div>
+        <p>We help businesses build human-first digital products, from idea to launch and far beyond.</p>
+      </figure>
+    </section>
+
+    <section id="about" tabindex="-1">
+      <h2>About Us</h2>
+      <p>Building Tech That  Matters</p>
+      <ul>
+        <li>Laying the foundation</li>
+        <li>Building Your vision</li>
+        <li>Scaling For Success</li>
+      </ul>
+    </section>
+
+    <section id="contact" tabindex="-1">
+      <h2>Contact Us</h2>
+      <form id="contactForm" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required minlength="3" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Your message" required minlength="10"></textarea>
+
+        <button id="submitButton" type="submit">Send Message</button>
+        <div id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <p>Let’s build something great together</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

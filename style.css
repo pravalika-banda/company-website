@@ -1,0 +1,86 @@
+/* Basic reset & typography */
+* { box-sizing: border-box; }
+html,body { margin:0; padding:0; font-family: "Segoe UI", Roboto, Arial, sans-serif; line-height:1.4; }
+main { padding: 1.5rem; }
+
+/* header: sticky + z-index demo + gradient background */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50; /* z-index example */
+  background: linear-gradient(90deg, #0b74de, #4ecdc4);
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* nav (tabs) - using links */
+#main-nav { display:flex; gap:0.5rem; justify-content:center; }
+#main-nav a {
+  display:inline-block;
+  padding:0.6rem 1rem;
+  text-decoration:none;
+  color:white;
+  font-weight:700;
+  border-radius:0.5rem;
+  transition: transform 0.18s ease, opacity 0.18s;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+}
+#main-nav a:visited { opacity:0.9; }
+#main-nav a:hover, #main-nav a:focus { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.18); outline: none; }
+
+/* show section that matches URL hash using :target (works without JS fallback) */
+section { display:none; padding: 1.2rem 0; background:white; margin: 1rem auto; border-radius: 12px; max-width:900px; box-shadow: 0 6px 18px rgba(10,10,10,0.06); }
+section:target { display:block; }
+
+/* default: show home if no hash */
+:root:not(:target) section#home { display:block; }
+
+/* form styles + focus state */
+form { display:flex; flex-direction:column; gap:0.6rem; max-width:600px; }
+label { font-weight:600; font-size:0.95rem; }
+input, textarea {
+  padding:0.6rem; border:1px solid #ddd; border-radius:8px; font-size:1rem;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+input:focus, textarea:focus { border-color:#0b74de; box-shadow: 0 6px 18px rgba(11,116,222,0.12); outline: none; }
+
+/* button hover/active */
+button[type="submit"], button#submitButton {
+  padding:0.7rem 1rem; border:none; background:#0b74de; color:white; border-radius:8px; cursor:pointer; font-weight:700;
+}
+button#submitButton:active { transform: translateY(1px); }
+
+/* pseudo-element example */
+h1::first-letter { font-size:2.6rem; color:#0b74de; font-weight:900; }
+h2::before { content: "★ "; color: gold; }
+
+/* float example */
+#float-box { float:left; width:120px; height:120px; margin-right:1rem; background:#ffd166; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+
+/* shapes */
+#shapes { display:flex; gap:1rem; margin-top:1rem; align-items:center; flex-wrap:wrap; }
+#circle { width:90px; height:90px; border-radius:50%; background:#ff6b6b; box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+#triangle { width:0; height:0; border-left:45px solid transparent; border-right:45px solid transparent; border-bottom:90px solid #4ecdc4; }
+#star { width:90px; height:90px; background: gold; clip-path: polygon(
+  50% 0%, 61% 35%, 98% 35%, 68% 57%,
+  79% 91%, 50% 70%, 21% 91%, 32% 57%,
+  2% 35%, 39% 35%); box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
+
+/* text shadow example */
+h1, h2 { text-shadow: 0 2px 0 rgba(0,0,0,0.06); }
+
+/* footer */
+#site-footer { text-align:center; padding: 1rem; color:#444; font-size:0.95rem; }
+
+/* small-viewport responsive using flex layout */
+@media (max-width: 700px) {
+  #main-nav { flex-direction: column; gap:0.25rem; padding: 0.5rem; }
+  section { margin: 0.6rem; padding: 1rem; }
+  form { width:100%; }
+  #shapes { justify-content: center; }
+}
+
+/* units demonstration */
+#site-footer { padding: 1rem 2vw; font-size: 0.95rem; opacity: 0.95; }
+
+/* visited / active demonstration through :active simulation for keyboard users handled by focus styles above */

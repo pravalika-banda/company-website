@@ -1,0 +1,19 @@
+/* minimal float-based layout for responsiveness (old-school) */
+body { font-family: Arial, sans-serif; margin:0; padding:0; }
+#main-nav { text-align:center; background:#0b74de; padding:0.5rem; }
+#main-nav a { color:white; padding:0.5rem 1rem; text-decoration:none; display:inline-block; }
+main { padding:1rem; }
+section { clear: both; display:block; background:white; padding:1rem; margin:1rem auto; max-width:900px; border-radius:10px; }
+
+/* float-based two-column (desktop) */
+@media (min-width: 800px) {
+  section { overflow:auto; }
+  #shapes { float:right; width:40%; }
+  #home p { float:left; width:55%; }
+  #float-box { float:left; margin-right:1rem; }
+}
+
+/* mobile: stacked */
+@media (max-width:799px) {
+  #shapes, #home p { float:none; width:100%; }
+}
